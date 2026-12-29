@@ -19,6 +19,7 @@ sitemap.xml            Google検索向けのページ一覧
 google448c5b121a98f7cf.html  Search Consoleの確認用(消すと確認が外れる)
 manifest.webmanifest   ホーム画面に追加するための設定
 sw.js                  オフライン対応
+articles/              検索から来た人向けの記事(追加したら sitemap.xml と about.html にも載せる)
 css/style.css          見た目
 js/main.js             ボタンなどの操作
 js/views.js            画面の描画
