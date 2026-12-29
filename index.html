@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>なぎ スマホやSNSの見すぎを減らす無料の記録アプリ</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
+    />
+    <meta
+      name="description"
+      content="つい見てしまうSNSや動画の前に、1分だけ呼吸する。スマホの見すぎに気づくための無料の記録サイトです。登録はいりません。"
+    />
+    <meta property="og:title" content="なぎ 刺激と習慣の記録" />
+    <meta property="og:description" content="つい見てしまうSNSや動画の前に、1分だけ呼吸する記録サイト" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shetori7.github.io/Nagi/" />
+    <meta property="og:image" content="https://shetori7.github.io/Nagi/icons/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://shetori7.github.io/Nagi/" />
+    <meta name="apple-mobile-web-app-title" content="なぎ" />
+    <meta name="theme-color" content="#ffb98f" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <main id="main">
+        <div id="v-today">
+          <div class="hero">
+            <svg viewBox="0 0 480 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <circle cx="350" cy="205" r="46" fill="var(--sun)" />
+              <g id="gulls" fill="none" stroke="var(--herotext)" stroke-width="3" stroke-linecap="round"></g>
+              <path class="mv" id="p1" fill="var(--w1)" />
+              <g transform="translate(150 178)">
+                <g class="boat" id="boat">
+                  <path d="M50 0V92" stroke="#6b3a22" stroke-width="5" />
+                  <path d="M55 4Q104 46 102 82H55Z" fill="#fff" />
+                  <path d="M55 4Q80 46 76 82H55Z" fill="#e3eef0" />
+                  <path d="M45 18Q18 52 10 82H45Z" fill="#d63a1e" />
+                  <path d="M-4 92H112Q100 124 78 124H26Q6 122 -4 92Z" fill="#8a4a2b" />
+                  <path d="M-4 92H112L109 100H-1Z" fill="#c67a4b" />
+                </g>
+              </g>
+              <path class="mv b" id="p2" fill="var(--w2)" />
+              <path class="mv" id="p3" fill="var(--w3)" />
+            </svg>
+            <div>
+              <p id="date"></p>
+              <h1 id="mood"></h1>
+              <p class="num" id="used"></p>
+            </div>
+          </div>
+          <button class="go urge" id="urge">つい見たくなった</button>
+          <section>
+            <div class="run" id="run" hidden>
+              <div><span id="rcat"></span><b id="rleft"></b></div>
+              <button id="rend">見終えた</button>
+            </div>
+            <div class="row">
+              <button id="addUse">見た時間を記録</button><button id="addCalm">静かな時間を記録</button>
+            </div>
+            <div class="none" id="intro" style="margin-top: 20px" hidden>
+              <h2 style="margin: 0 0 6px">なぎの使い方</h2>
+              <p>
+                スマホをつい見すぎてしまう人のための記録帳です。見た時間が増えるほど、海の波が高くなります。
+              </p>
+              <ol>
+                <li>見たくなったら赤いボタンを押し、1分だけ呼吸します。</li>
+                <li>それでも見るなら、時間を決めて見ます。</li>
+                <li>1週間たったら、ふりかえりで傾向を確かめます。</li>
+              </ol>
+              <button id="introx" class="go" style="width: 100%">はじめる</button>
+            </div>
+            <h2>今日の記録</h2>
+            <div id="list"></div>
+          </section>
+        </div>
+        <div id="v-log" hidden>
+          <section>
+            <h1>1週間のふりかえり</h1>
+            <div class="weeknav">
+              <button id="prev" aria-label="前の週">前の週</button><b id="wk"></b
+              ><button id="next" aria-label="次の週">次の週</button>
+            </div>
+            <div class="bars" id="bars"></div>
+            <p class="sub" id="barnote"></p>
+            <div class="big" id="big"></div>
+            <h2>多かったもの</h2>
+            <div id="cats"></div>
+            <h2>見たくなった時間帯</h2>
+            <div id="bands"></div>
+            <h2 id="dayh"></h2>
+            <div id="daylist"></div>
+            <button id="demo" style="width: 100%; margin-top: 24px"></button>
+          </section>
+        </div>
+        <div id="v-set" hidden>
+          <section>
+            <h1>設定</h1>
+            <h2><label for="limit">1日の目安</label></h2>
+            <p class="num" id="limv"></p>
+            <input type="range" id="limit" min="10" max="240" step="10" />
+            <h2>減らしたいもの</h2>
+            <p class="sub">選んだものが記録の候補に出ます。</p>
+            <div class="chips" id="setuse" style="margin-top: 10px"></div>
+            <h2>静かな時間</h2>
+            <div class="chips" id="setcalm"></div>
+            <form id="addf">
+              <h2><label for="newcat">候補を追加</label></h2>
+              <input id="newcat" maxlength="12" placeholder="例: ニュースアプリ" autocomplete="off" />
+              <div class="row" style="margin-top: 10px">
+                <button value="use">減らしたいものへ</button><button value="calm">静かな時間へ</button>
+              </div>
+            </form>
+            <h2>このアプリについて</h2>
+            <p>
+              脳内のドーパミンを測るものではありません。刺激の強い習慣に気づき、ひと呼吸おくための記録アプリです。医療や治療の代わりにはなりません。
+            </p>
+            <p style="margin-top: 10px"><a href="about.html">なぎの使い方と記録の扱い</a></p>
+            <p class="sub" id="store" style="margin-top: 10px"></p>
+            <p class="sub" id="home" hidden style="margin-top: 10px">
+              iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」を選ぶと、アプリのように開けます。Safariで7日間使わないと記録が消えることがあるため、追加しての利用をおすすめします。ホーム画面版の記録は、Safariの記録とは別になります。
+            </p>
+            <h2>記録のバックアップ</h2>
+            <p class="sub">
+              記録を文字としてコピーし、メモなどに貼って残せます。戻すときは下の欄に貼り付けます。
+            </p>
+            <button id="bcopy" style="width: 100%; margin: 10px 0">記録をコピー</button>
+            <label for="btext" class="sub">バックアップの文字</label
+            ><textarea id="btext" rows="3" autocomplete="off"></textarea>
+            <button id="bload" style="width: 100%; margin-top: 10px">この文字から記録を戻す</button>
+            <h2>記録の削除</h2>
+            <button id="wipe" style="width: 100%">すべての記録を削除</button>
+          </section>
+        </div>
+      </main>
+      <nav>
+        <button data-tab="today">今日</button><button data-tab="log">ふりかえり</button
+        ><button data-tab="set">設定</button>
+      </nav>
+      <div id="toast" role="status" hidden><span></span><button>元に戻す</button></div>
+      <div class="veil" id="veil" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+          <h2 id="sh" style="margin-top: 0"></h2>
+          <div class="chips" id="scat"></div>
+          <div class="min">
+            <button id="minus" aria-label="5分減らす">−</button><b id="smin"></b
+            ><button id="plus" aria-label="5分増やす">＋</button>
+          </div>
+          <div class="chips" id="spre"></div>
+          <h2>いつ</h2>
+          <div class="chips" id="sday"></div>
+          <div class="row" style="margin-top: 20px">
+            <button id="scancel">やめる</button><button class="go" id="ssave">保存</button>
+          </div>
+        </div>
+      </div>
+      <div id="breath" role="dialog" aria-modal="true" aria-label="ひと呼吸" hidden>
+        <div id="tide">
+          <svg viewBox="0 0 480 60" preserveAspectRatio="none">
+            <path d="M0 30Q60 -10 120 30T240 30T360 30T480 30V60H0Z" fill="var(--w1)" />
+          </svg>
+          <div></div>
+        </div>
+        <div class="c" id="going">
+          <p>見たい気持ちは、波のように高まって引いていきます。</p>
+          <p id="cue" aria-live="polite"></p>
+          <p id="left"></p>
+          <button class="link" id="skip">呼吸をとばす</button><button class="link" id="quit">閉じる</button>
+        </div>
+        <div class="c" id="done" hidden>
+          <h1>波をひとつ越えました</h1>
+          <p>何を見たくなりましたか。</p>
+          <div class="chips" id="ucat"></div>
+          <h2>いまの気持ちは</h2>
+          <button class="go" id="pass">見なくて大丈夫そう</button>
+          <p style="margin-top: 12px">見るなら、時間を決めて</p>
+          <div class="chips" id="utime"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
