@@ -16,6 +16,7 @@ HTML / CSS / JavaScript のみで、フレームワークやビルドは使っ�
 index.html             画面の骨組み
 about.html             使い方と記録の扱い(検索からの入口も兼ねる)
 sitemap.xml            Google検索向けのページ一覧
+google448c5b121a98f7cf.html  Search Consoleの確認用(消すと確認が外れる)
 manifest.webmanifest   ホーム画面に追加するための設定
 sw.js                  オフライン対応
 css/style.css          見た目
